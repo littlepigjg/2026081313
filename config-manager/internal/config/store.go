@@ -34,6 +34,9 @@ func (s *Store) Set(key, tag, value, description string) (*ConfigEntry, error) {
 		tag = DefaultTag
 	}
 
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
 	configKey := s.buildConfigKey(key, tag)
 
 	item, exists := s.configs[configKey]
@@ -68,6 +71,9 @@ func (s *Store) Get(key, tag string) (*ConfigEntry, error) {
 		tag = DefaultTag
 	}
 
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
 	configKey := s.buildConfigKey(key, tag)
 
 	item, exists := s.configs[configKey]
@@ -100,6 +106,9 @@ func (s *Store) GetHistory(key, tag string) ([]ConfigVersion, error) {
 		tag = DefaultTag
 	}
 
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
 	configKey := s.buildConfigKey(key, tag)
 
 	item, exists := s.configs[configKey]
@@ -114,6 +123,9 @@ func (s *Store) Delete(key, tag string) (int, error) {
 	if key == "" {
 		return 0, fmt.Errorf("key cannot be empty")
 	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
 
 	if tag == "" {
 		totalRemoved := 0
@@ -138,6 +150,9 @@ func (s *Store) Delete(key, tag string) (int, error) {
 }
 
 func (s *Store) List(tag string, limit, offset int) ([]ConfigEntry, int) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+
 	var entries []ConfigEntry
 	var total int
 
@@ -166,10 +181,14 @@ func (s *Store) List(tag string, limit, offset int) ([]ConfigEntry, int) {
 }
 
 func (s *Store) Count() int {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	return len(s.configs)
 }
 
 func (s *Store) CountByTag(tag string) int {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	count := 0
 	for _, item := range s.configs {
 		if item.Tag == tag {
@@ -180,6 +199,8 @@ func (s *Store) CountByTag(tag string) int {
 }
 
 func (s *Store) GetAllTags() []string {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	tagSet := make(map[string]bool)
 	for _, item := range s.configs {
 		tagSet[item.Tag] = true
@@ -192,10 +213,14 @@ func (s *Store) GetAllTags() []string {
 }
 
 func (s *Store) Clear() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.configs = make(map[string]*ConfigItem)
 }
 
 func (s *Store) TrimAllVersions(maxCount int) int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	totalTrimmed := 0
 	for _, item := range s.configs {
 		trimmed := item.TrimVersions(maxCount)
@@ -205,17 +230,23 @@ func (s *Store) TrimAllVersions(maxCount int) int {
 }
 
 func (s *Store) Exists(key, tag string) bool {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	configKey := s.buildConfigKey(key, tag)
 	_, exists := s.configs[configKey]
 	return exists
 }
 
 func (s *Store) GetItem(key, tag string) *ConfigItem {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	configKey := s.buildConfigKey(key, tag)
 	return s.configs[configKey]
 }
 
 func (s *Store) Keys() []string {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	keys := make([]string, 0, len(s.configs))
 	for k := range s.configs {
 		keys = append(keys, k)
@@ -224,6 +255,8 @@ func (s *Store) Keys() []string {
 }
 
 func (s *Store) ForEach(fn func(key string, item *ConfigItem) bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	for k, v := range s.configs {
 		if !fn(k, v) {
 			break
@@ -232,6 +265,8 @@ func (s *Store) ForEach(fn func(key string, item *ConfigItem) bool) {
 }
 
 func (s *Store) FilterByTag(tag string) map[string]*ConfigItem {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	result := make(map[string]*ConfigItem)
 	for k, v := range s.configs {
 		if v.Tag == tag {
@@ -242,6 +277,8 @@ func (s *Store) FilterByTag(tag string) map[string]*ConfigItem {
 }
 
 func (s *Store) ExportSnapshot() *SnapshotData {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	snapshot := &SnapshotData{
 		Configs: make(map[string]*ConfigItem),
 		SavedAt: time.Now(),
@@ -259,6 +296,9 @@ func (s *Store) ImportSnapshot(snapshot *SnapshotData) {
 	if snapshot == nil {
 		return
 	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
 
 	s.configs = make(map[string]*ConfigItem)
 	for k, v := range snapshot.Configs {
