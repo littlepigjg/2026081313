@@ -1,0 +1,249 @@
+{
+  "configs": {
+    "dev:test.key": {
+      "key": "test.key",
+      "tag": "dev",
+      "versions": [
+        {
+          "version": 1,
+          "value": "test_value",
+          "updated_at": "2026-08-13T15:43:48.7723376+08:00"
+        }
+      ]
+    },
+    "prod:cache.ttl": {
+      "key": "cache.ttl",
+      "tag": "prod",
+      "description": "Cache TTL in seconds",
+      "versions": [
+        {
+          "version": 1,
+          "value": "3600",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:db.host": {
+      "key": "db.host",
+      "tag": "prod",
+      "description": "Database host",
+      "versions": [
+        {
+          "version": 1,
+          "value": "localhost",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:db.max_connections": {
+      "key": "db.max_connections",
+      "tag": "prod",
+      "description": "Max database connections",
+      "versions": [
+        {
+          "version": 1,
+          "value": "100",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:db.port": {
+      "key": "db.port",
+      "tag": "prod",
+      "description": "Database port",
+      "versions": [
+        {
+          "version": 1,
+          "value": "5432",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:db.timeout": {
+      "key": "db.timeout",
+      "tag": "prod",
+      "description": "Database connection timeout",
+      "versions": [
+        {
+          "version": 1,
+          "value": "30s",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:db.user": {
+      "key": "db.user",
+      "tag": "prod",
+      "description": "Database user",
+      "versions": [
+        {
+          "version": 1,
+          "value": "admin",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:feature.analytics": {
+      "key": "feature.analytics",
+      "tag": "prod",
+      "description": "Enable analytics",
+      "versions": [
+        {
+          "version": 1,
+          "value": "true",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:feature.new_ui": {
+      "key": "feature.new_ui",
+      "tag": "prod",
+      "description": "Enable new UI",
+      "versions": [
+        {
+          "version": 1,
+          "value": "true",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:history.test": {
+      "key": "history.test",
+      "tag": "prod",
+      "versions": [
+        {
+          "version": 1,
+          "value": "v1",
+          "updated_at": "2026-08-13T15:56:00.8833579+08:00"
+        },
+        {
+          "version": 2,
+          "value": "v2",
+          "updated_at": "2026-08-13T15:56:00.8875591+08:00"
+        },
+        {
+          "version": 3,
+          "value": "v3",
+          "updated_at": "2026-08-13T15:56:00.888641+08:00"
+        }
+      ]
+    },
+    "prod:rate_limit.max": {
+      "key": "rate_limit.max",
+      "tag": "prod",
+      "description": "Rate limit max requests",
+      "versions": [
+        {
+          "version": 1,
+          "value": "1000",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:rate_limit.window": {
+      "key": "rate_limit.window",
+      "tag": "prod",
+      "description": "Rate limit window seconds",
+      "versions": [
+        {
+          "version": 1,
+          "value": "60",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:redis.host": {
+      "key": "redis.host",
+      "tag": "prod",
+      "description": "Redis host",
+      "versions": [
+        {
+          "version": 1,
+          "value": "localhost",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:redis.port": {
+      "key": "redis.port",
+      "tag": "prod",
+      "description": "Redis port",
+      "versions": [
+        {
+          "version": 1,
+          "value": "6379",
+          "updated_at": "2026-08-13T15:42:25.3257497+08:00"
+        }
+      ]
+    },
+    "prod:stress.test": {
+      "key": "stress.test",
+      "tag": "prod",
+      "versions": [
+        {
+          "version": 1,
+          "value": "initial",
+          "updated_at": "2026-08-13T15:49:08.317977+08:00"
+        }
+      ]
+    },
+    "prod:test.concurrency": {
+      "key": "test.concurrency",
+      "tag": "prod",
+      "versions": [
+        {
+          "version": 11,
+          "value": "value_134",
+          "updated_at": "2026-08-13T15:47:59.3776874+08:00"
+        },
+        {
+          "version": 12,
+          "value": "value_852",
+          "updated_at": "2026-08-13T15:47:59.3822275+08:00"
+        },
+        {
+          "version": 13,
+          "value": "value_549",
+          "updated_at": "2026-08-13T15:47:59.4054693+08:00"
+        },
+        {
+          "version": 14,
+          "value": "value_975",
+          "updated_at": "2026-08-13T15:47:59.4104873+08:00"
+        },
+        {
+          "version": 15,
+          "value": "value_827",
+          "updated_at": "2026-08-13T15:47:59.4315006+08:00"
+        },
+        {
+          "version": 16,
+          "value": "value_200",
+          "updated_at": "2026-08-13T15:47:59.4810262+08:00"
+        },
+        {
+          "version": 17,
+          "value": "value_241",
+          "updated_at": "2026-08-13T15:47:59.5035345+08:00"
+        },
+        {
+          "version": 18,
+          "value": "value_882",
+          "updated_at": "2026-08-13T15:47:59.6126086+08:00"
+        },
+        {
+          "version": 19,
+          "value": "value_450",
+          "updated_at": "2026-08-13T15:47:59.6240104+08:00"
+        },
+        {
+          "version": 20,
+          "value": "value_889",
+          "updated_at": "2026-08-13T15:47:59.6836817+08:00"
+        }
+      ]
+    }
+  },
+  "saved_at": "2026-08-13T15:56:15.0092027+08:00",
+  "version": "1.0"
+}
